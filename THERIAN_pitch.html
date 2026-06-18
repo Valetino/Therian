@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THERIAN — Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#0B0C0E;
+  --panel:#141619;
+  --panel-2:#191c20;
+  --line:#252a30;
+  --ink:#F5F6F4;
+  --muted:#828892;
+  --volt:#C6FF3A;     /* el ascenso / la recuperación */
+  --ember:#FF5A3C;    /* la caída, el momento honesto */
+  --disp:"Space Grotesk",system-ui,sans-serif;
+  --body:"Inter",system-ui,sans-serif;
+  --mono:"Space Mono","SFMono-Regular",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--void);color:var(--ink);font-family:var(--body);
+  overflow:hidden;-webkit-font-smoothing:antialiased;
+}
+/* ---------- stage ---------- */
+#deck{position:fixed;inset:0}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(28px,5.2vw,96px);
+  opacity:0;visibility:hidden;transform:translateY(22px);
+  transition:opacity .55s ease,transform .55s ease,visibility .55s;
+  pointer-events:none;
+}
+.slide.active{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.wrap{width:100%;max-width:1180px;margin:0 auto}
+
+/* ---------- type system ---------- */
+.eyebrow{
+  font-family:var(--mono);font-size:clamp(10px,1.05vw,13px);
+  letter-spacing:.28em;text-transform:uppercase;color:var(--volt);
+  display:flex;align-items:center;gap:.7em;margin-bottom:clamp(18px,2.4vw,30px);
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--volt);display:inline-block}
+.eyebrow.ember{color:var(--ember)}
+.eyebrow.ember::before{background:var(--ember)}
+h1{font-family:var(--disp);font-weight:700;line-height:1.02;letter-spacing:-.02em;
+  font-size:clamp(34px,6.4vw,82px)}
+h2{font-family:var(--disp);font-weight:700;line-height:1.05;letter-spacing:-.015em;
+  font-size:clamp(28px,4.8vw,58px)}
+.lede{font-size:clamp(15px,1.7vw,21px);color:var(--muted);line-height:1.55;max-width:46ch;margin-top:clamp(18px,2vw,26px)}
+.volt{color:var(--volt)}
+.ember{color:var(--ember)}
+.strike{text-decoration:line-through;text-decoration-color:var(--ember);text-decoration-thickness:3px;color:var(--muted)}
+
+/* ---------- chrome ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--volt);width:0;z-index:50;transition:width .5s ease}
+.markwave{position:fixed;left:clamp(20px,3vw,40px);bottom:clamp(18px,2.6vw,30px);z-index:40;
+  font-family:var(--disp);font-weight:700;letter-spacing:.04em;font-size:13px;color:var(--ink);display:flex;align-items:center;gap:9px}
+.markwave svg{display:block}
+#counter{position:fixed;right:clamp(20px,3vw,40px);bottom:clamp(18px,2.6vw,30px);z-index:40;
+  font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.1em}
+#counter b{color:var(--ink);font-weight:700}
+.nav{position:fixed;bottom:clamp(16px,2.4vw,28px);left:50%;transform:translateX(-50%);z-index:45;display:flex;gap:10px}
+.nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  color:var(--ink);font-size:17px;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.nav button:hover{border-color:var(--volt);color:var(--volt)}
+.nav button:disabled{opacity:.3;cursor:default;border-color:var(--line);color:var(--muted)}
+.hint{position:fixed;top:clamp(16px,2.4vw,26px);right:clamp(20px,3vw,40px);z-index:40;
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;transition:opacity .6s}
+:focus-visible{outline:2px solid var(--volt);outline-offset:3px}
+
+/* ---------- slide 1 hook ---------- */
+.hook-mark{font-family:var(--disp);font-weight:700;font-size:clamp(56px,14vw,184px);line-height:.9;letter-spacing:-.03em;margin-top:.18em}
+.hook-mark .dot{color:var(--volt)}
+.ghostline{position:absolute;inset:0;z-index:0;opacity:.5;pointer-events:none}
+.slide .wrap{position:relative;z-index:1}
+
+/* ---------- portfolio ---------- */
+.pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,26px);margin-top:clamp(24px,3vw,40px)}
+.pf-col h3{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.brand{display:flex;align-items:baseline;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:12px}
+.brand .nm{font-family:var(--disp);font-weight:700;font-size:clamp(20px,2.4vw,28px)}
+.brand .tag{font-size:13px;color:var(--muted);margin-left:auto}
+.brand.live{border-color:var(--volt)}
+.brand.live .nm{color:var(--volt)}
+.brand.dead .nm{color:var(--muted)}
+.brand.dev{border-style:dashed}
+.brand.dev .nm{color:var(--ink)}
+.pill{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid currentColor;margin-left:auto}
+.pill.v{color:var(--volt)}.pill.m{color:var(--muted)}.pill.d{color:var(--ink)}
+
+/* ---------- big stat ---------- */
+.statbig{font-family:var(--disp);font-weight:700;font-size:clamp(96px,21vw,260px);line-height:.86;letter-spacing:-.04em;color:var(--volt)}
+.stat-sub{display:flex;gap:clamp(20px,4vw,64px);flex-wrap:wrap;margin-top:clamp(22px,3vw,40px)}
+.stat-sub .it{border-left:2px solid var(--line);padding-left:16px}
+.stat-sub .n{font-family:var(--disp);font-weight:700;font-size:clamp(22px,2.6vw,34px)}
+.stat-sub .l{font-size:13px;color:var(--muted);margin-top:4px;max-width:24ch}
+
+/* ---------- chart slides ---------- */
+.slide.chart{padding:clamp(16px,3vw,40px) clamp(28px,5.2vw,96px) clamp(58px,7vw,66px);justify-content:center}
+.slide.chart h2{font-size:clamp(21px,2.9vw,38px)}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(10px,1.3vw,16px)}
+.chart-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,1.5vw,20px)}
+.chart-card svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:9px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.legend i{width:22px;height:3px;display:inline-block;margin-right:7px;vertical-align:middle;border-radius:2px}
+.kpi-row{display:flex;gap:clamp(16px,3vw,48px);flex-wrap:wrap;margin-top:clamp(12px,1.5vw,18px)}
+.kpi .n{font-family:var(--disp);font-weight:700;font-size:clamp(21px,2.5vw,32px)}
+.kpi .n.v{color:var(--volt)} .kpi .n.e{color:var(--ember)}
+.kpi .l{font-size:11.5px;color:var(--muted);margin-top:3px;max-width:24ch;line-height:1.35}
+
+/* ---------- hinge ---------- */
+.hinge h2{font-size:clamp(36px,8vw,108px);line-height:1}
+.hinge .q{color:var(--volt)}
+
+/* ---------- errors -> lessons ---------- */
+.swap{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(14px,1.8vw,26px);align-items:stretch;margin-top:clamp(20px,2.6vw,34px)}
+.swap .col-h{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+.swap .err .col-h{color:var(--ember)} .swap .les .col-h{color:var(--volt)}
+.cell{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:11px;font-size:clamp(13px,1.45vw,16px);line-height:1.4;background:var(--panel)}
+.swap .err .cell{color:var(--muted)}
+.swap .les .cell{color:var(--ink);border-color:#2c3a16;background:#10140a}
+.arrows{display:flex;flex-direction:column;justify-content:space-around;align-items:center;color:var(--volt);font-size:20px;padding-top:34px}
+
+/* ---------- future ---------- */
+.fut-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,26px);margin-top:clamp(22px,2.8vw,38px)}
+.mkt{border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.2vw,28px);background:var(--panel)}
+.mkt .h{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.mkt .big{font-family:var(--disp);font-weight:700;font-size:clamp(30px,4.4vw,58px);color:var(--volt);line-height:1}
+.mkt .big.alt{color:var(--ink)}
+.mkt p{color:var(--muted);font-size:14px;line-height:1.5;margin-top:12px}
+.focus-note{margin-top:clamp(18px,2.2vw,28px);font-size:clamp(14px,1.6vw,18px);color:var(--ink);line-height:1.5}
+.focus-note b{color:var(--volt)}
+
+/* ---------- reasons ---------- */
+.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(12px,1.6vw,20px);margin-top:clamp(22px,2.8vw,38px)}
+.reason{display:flex;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.reason .num{font-family:var(--mono);font-weight:700;color:var(--volt);font-size:15px;padding-top:2px}
+.reason .tx{font-size:clamp(13.5px,1.5vw,16.5px);line-height:1.42}
+.reason .tx b{font-family:var(--disp)}
+
+/* ---------- closing ---------- */
+.close h2{font-size:clamp(32px,6.6vw,88px);line-height:1.04;max-width:18ch}
+.close .sig{font-family:var(--mono);font-size:13px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-top:clamp(26px,3vw,44px)}
+
+/* ---------- thanks ---------- */
+.thanks{align-items:center;text-align:center}
+.thanks .gx{font-family:var(--disp);font-weight:700;font-size:clamp(54px,13vw,168px);line-height:.9;letter-spacing:-.03em}
+.thanks .team{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--muted);margin-top:22px;text-transform:uppercase}
+
+@media (max-width:760px){
+  .pf-grid,.fut-grid,.reasons{grid-template-columns:1fr}
+  .swap{grid-template-columns:1fr;gap:8px}
+  .arrows{flex-direction:row;padding:6px 0}
+  .nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .slide{transition:opacity .2s}
+  *{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="hint" id="hint">← → para navegar</div>
+
+<main id="deck">
+
+  <!-- 1 · HOOK -->
+  <section class="slide" data-name="Apertura">
+    <svg class="ghostline" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-20 520 L160 470 L320 360 L480 210 L640 360 L800 470 L900 500 L1040 430 L1240 300"
+            fill="none" stroke="#1c2026" stroke-width="2"/>
+    </svg>
+    <div class="wrap">
+      <div class="eyebrow">Pitch de continuidad · Markstrat</div>
+      <h1>Toda empresa que lidera,<br>alguna vez <span class="ember">tropezó.</span></h1>
+      <p class="lede">Lo que las volvió gigantes no fue no caer nunca, sino entender por qué cayeron y volver más fuertes.</p>
+      <div class="hook-mark">THERIAN<span class="dot">.</span></div>
+    </div>
+  </section>
+
+  <!-- 2 · PORTFOLIO -->
+  <section class="slide" data-name="Portafolio">
+    <div class="wrap">
+      <div class="eyebrow">El portafolio hoy</div>
+      <h2>Una marca insignia.<br>Y las lecciones que la acompañan.</h2>
+      <div class="pf-grid">
+        <div class="pf-col">
+          <h3>Sonites</h3>
+          <div class="brand live"><span class="nm">TONE</span><span class="tag">Profesionales · Altos ingresos</span><span class="pill v">Activa</span></div>
+          <div class="brand dead"><span class="nm strike">TOPS</span><span class="tag">Exploradores</span><span class="pill m">Retirada</span></div>
+          <div class="brand dead"><span class="nm strike">TOTHOR</span><span class="tag">Shoppers</span><span class="pill m">Retirada</span></div>
+        </div>
+        <div class="pf-col">
+          <h3>Vodites — el mercado del futuro</h3>
+          <div class="brand dev"><span class="nm">PETRA</span><span class="tag">Proyecto enfocado</span><span class="pill d">En desarrollo</span></div>
+          <p class="lede" style="margin-top:18px;max-width:40ch">Esta vez, <span class="volt">un solo proyecto</span> con foco total — no tres frentes a la vez. La diferencia es la lección.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · WE WERE #1 -->
+  <section class="slide" data-name="Liderazgo">
+    <div class="wrap">
+      <div class="eyebrow">Esto no es aspiración. Es historial.</div>
+      <div class="statbig">N.º 1</div>
+      <p class="lede" style="max-width:40ch">Ya fuimos la empresa más valiosa de toda la industria. En el <b style="color:var(--ink)">Período&nbsp;2</b>, primeros del mercado.</p>
+      <div class="stat-sub">
+        <div class="it"><div class="n volt">1.484</div><div class="l">SPI en P2 — casi 80 puntos sobre el 2.º competidor</div></div>
+        <div class="it"><div class="n">1.867</div><div class="l">El pico en P3, la acción más valiosa del mercado</div></div>
+        <div class="it"><div class="n">P1</div><div class="l">Facturábamos más que MCQUEEN y empatados en utilidad con los líderes</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · THE HONEST FALL -->
+  <section class="slide chart" data-name="La caída honesta">
+    <div class="wrap">
+      <div class="chart-head">
+        <div>
+          <div class="eyebrow ember">No lo escondemos</div>
+          <h2>Lideramos. Caímos.<br>Y la curva ya <span class="volt">cambió de dirección.</span></h2>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div id="chart-spi"></div>
+        <div class="legend">
+          <span><i style="background:var(--volt)"></i>Ascenso y recuperación</span>
+          <span><i style="background:var(--ember)"></i>La caída — la asumimos</span>
+        </div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="n">35% → 10%</div><div class="l">Cuota de mercado en valor: del pico a hoy</div></div>
+        <div class="kpi"><div class="n v">+10%</div><div class="l">El SPI ya repunta en el último período</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · STAR CHART: MARGIN -->
+  <section class="slide chart" data-name="Margen de TONE">
+    <div class="wrap">
+      <div class="chart-head">
+        <div>
+          <div class="eyebrow">El gráfico que mejor nos define</div>
+          <h2>El margen de TONE<br><span class="volt">casi se duplicó.</span></h2>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div id="chart-margin"></div>
+        <div class="legend"><span><i style="background:var(--volt)"></i>Margen unitario de TONE (%)</span></div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="n v">36,7% → 66,5%</div><div class="l">Margen por unidad, de P0 a P8</div></div>
+        <div class="kpi"><div class="n">US$209 → US$113</div><div class="l">Costo de producción por unidad, en caída casi ininterrumpida</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · EBT U-CURVE -->
+  <section class="slide chart" data-name="Rentabilidad">
+    <div class="wrap">
+      <div class="chart-head">
+        <div>
+          <div class="eyebrow">La verdad detrás de la caída</div>
+          <h2>No perdimos rentabilidad.<br>Perdimos <span class="ember">escala.</span></h2>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div id="chart-ebt"></div>
+        <div class="legend"><span><i style="background:var(--volt)"></i>Margen sobre ventas — EBT / Ingresos (%)</span></div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="n v">50,2%</div><div class="l">El mejor margen de toda nuestra historia — supera al pico de P3</div></div>
+        <div class="kpi"><div class="n">Nunca</div><div class="l">El margen no volvió a su piso inicial, ni siquiera en la crisis</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · MORE WITH LESS -->
+  <section class="slide chart" data-name="Eficiencia">
+    <div class="wrap">
+      <div class="chart-head">
+        <div>
+          <div class="eyebrow">Eficiencia, no tamaño</div>
+          <h2>Hacemos <span class="volt">más con menos.</span></h2>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div id="chart-spend"></div>
+        <div class="legend"><span><i style="background:var(--ember)"></i>Competidores</span><span><i style="background:var(--volt)"></i>Therian</span></div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="n v">5×</div><div class="l">Menos presupuesto publicitario que cada rival — y aun así, contribución positiva</div></div>
+        <div class="kpi"><div class="n">34%</div><div class="l">Costo base de TONE sobre el precio: el más eficiente de las 9 marcas del mercado</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · HINGE -->
+  <section class="slide hinge" data-name="Bisagra">
+    <div class="wrap">
+      <div class="eyebrow">El punto de quiebre</div>
+      <h2>¿Qué aprendimos<br><span class="q">— y hacia dónde vamos?</span></h2>
+    </div>
+  </section>
+
+  <!-- 9 · ERRORS -> LESSONS -->
+  <section class="slide" data-name="Errores y aprendizajes">
+    <div class="wrap">
+      <div class="eyebrow ember">Honestidad = autoridad</div>
+      <h2>Cada error es hoy un <span class="volt">proceso.</span></h2>
+      <div class="swap">
+        <div class="err">
+          <div class="col-h">Lo que nos pasó</div>
+          <div class="cell">Sobreprodujimos para el depósito</div>
+          <div class="cell">Diversificamos sin foco (TOPS + TOTHOR)</div>
+          <div class="cell">Llegamos tarde a Vodites</div>
+          <div class="cell">Comunicábamos en calidad “promedio”</div>
+        </div>
+        <div class="arrows"><span>→</span><span>→</span><span>→</span><span>→</span></div>
+        <div class="les">
+          <div class="col-h">Lo que aprendimos</div>
+          <div class="cell">Producimos según la demanda real</div>
+          <div class="cell">Gestionamos el portafolio sin sentimentalismos</div>
+          <div class="cell">Nunca más cedemos un mercado emergente</div>
+          <div class="cell">Hoy comunicamos con la máxima calidad</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · FUTURE -->
+  <section class="slide" data-name="El futuro">
+    <div class="wrap">
+      <div class="eyebrow">Miramos el mercado de mañana</div>
+      <h2>Donde está la próxima oportunidad,<br>esta vez <span class="volt">vamos a tiempo.</span></h2>
+      <div class="fut-grid">
+        <div class="mkt">
+          <div class="h">Sonites — segmentos en alza</div>
+          <div class="big">+35%</div>
+          <p>Shoppers es el segmento que más crece, seguido por Savers. Ahí vamos a fortalecernos.</p>
+        </div>
+        <div class="mkt">
+          <div class="h">Vodites — el mercado del futuro</div>
+          <div class="big alt">3 dígitos</div>
+          <p>Crecimiento de tres cifras por período. El proyecto PETRA ya está en marcha.</p>
+        </div>
+      </div>
+      <p class="focus-note">La diferencia con el pasado: <b>un solo proyecto, con foco total.</b> La disciplina que nos faltó en la caída es exactamente la que aplicamos hoy.</p>
+    </div>
+  </section>
+
+  <!-- 11 · REASONS -->
+  <section class="slide" data-name="Por qué confiar">
+    <div class="wrap">
+      <div class="eyebrow">Cinco razones, con números detrás</div>
+      <h2>¿Por qué volver a <span class="volt">apostar por Therian?</span></h2>
+      <div class="reasons">
+        <div class="reason"><div class="num">01</div><div class="tx"><b>Ya fuimos número uno</b> del mercado, partiendo de cero como todos.</div></div>
+        <div class="reason"><div class="num">02</div><div class="tx">Tenemos la <b>estructura de costos más eficiente</b> de toda la industria.</div></div>
+        <div class="reason"><div class="num">03</div><div class="tx">El <b>margen de TONE se duplicó</b> y hoy está en su máximo histórico.</div></div>
+        <div class="reason"><div class="num">04</div><div class="tx">Extraemos <b>más rentabilidad por dólar</b> que rivales que gastan 5× más.</div></div>
+        <div class="reason" style="grid-column:1/-1"><div class="num">05</div><div class="tx">Y tenemos un <b>plan claro y enfocado</b>: completar PETRA en Vodites, escalar TONE con la disciplina recuperada, y sumar una segunda marca sobre plataformas ya desarrolladas.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · CLOSING -->
+  <section class="slide close" data-name="Cierre">
+    <div class="wrap">
+      <div class="eyebrow">La pregunta para el jurado</div>
+      <h2>Fuimos número uno por <span class="volt">talento.</span><br>Volvemos por algo más difícil de copiar:<br><span class="volt">experiencia.</span></h2>
+      <p class="sig">No si podemos competir — eso ya lo demostramos. Sino si confían en el equipo que aprendió a no repetir el error.</p>
+    </div>
+  </section>
+
+  <!-- 13 · THANKS -->
+  <section class="slide thanks" data-name="Gracias">
+    <div class="wrap">
+      <div class="gx">GRACIAS<span class="volt">.</span></div>
+      <div class="team">Therian · El equipo detrás de cada decisión</div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="nav">
+  <button id="prev" aria-label="Anterior">‹</button>
+  <button id="next" aria-label="Siguiente">›</button>
+</nav>
+<div class="markwave" aria-hidden="true">
+  <svg width="26" height="14" viewBox="0 0 26 14"><path d="M1 9 L6 7 L11 2 L16 8 L21 5 L25 6" fill="none" stroke="#C6FF3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  THERIAN
+</div>
+<div id="counter"><b id="cur">01</b> / <span id="tot">13</span></div>
+
+<script>
+(function(){
+  "use strict";
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const progress = document.getElementById('progress');
+  const curEl = document.getElementById('cur');
+  const hint = document.getElementById('hint');
+  document.getElementById('tot').textContent = String(total).padStart(2,'0');
+  let idx = 0, drawn = {};
+  const reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  function render(){
+    slides.forEach((s,i)=>s.classList.toggle('active', i===idx));
+    progress.style.width = ((idx+1)/total*100)+'%';
+    curEl.textContent = String(idx+1).padStart(2,'0');
+    prevBtn.disabled = idx===0;
+    nextBtn.disabled = idx===total-1;
+    if(charts[idx] && !drawn[idx]){ drawn[idx]=true; setTimeout(charts[idx], reduce?0:220); }
+  }
+  function go(n){ idx=Math.max(0,Math.min(total-1,n)); render(); hideHint(); }
+  function hideHint(){ if(hint){ hint.style.opacity='0'; } }
+
+  prevBtn.addEventListener('click',e=>{e.stopPropagation();go(idx-1);});
+  nextBtn.addEventListener('click',e=>{e.stopPropagation();go(idx+1);});
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();go(idx+1);}
+    else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(idx-1);}
+    else if(e.key==='Home'){go(0);} else if(e.key==='End'){go(total-1);}
+  });
+  // click to advance (ignore nav/buttons)
+  document.getElementById('deck').addEventListener('click',e=>{
+    if(e.target.closest('button')) return;
+    const x=e.clientX, w=window.innerWidth;
+    go(x < w*0.28 ? idx-1 : idx+1);
+  });
+  // basic swipe
+  let tx=null;
+  addEventListener('touchstart',e=>{tx=e.changedTouches[0].clientX;},{passive:true});
+  addEventListener('touchend',e=>{ if(tx==null)return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>45) go(idx + (dx<0?1:-1)); tx=null; });
+
+  /* ---------------- chart helpers ---------------- */
+  const NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs){ const n=document.createElementNS(NS,tag); for(const k in attrs) n.setAttribute(k,attrs[k]); return n; }
+  function svgBase(w,h){ const s=el('svg',{viewBox:`0 0 ${w} ${h}`,role:'img'}); return s; }
+
+  // line chart with multi-color segments; data:[{p,v}], segments define color breakpoints by index
+  function lineChart(mount,opts){
+    const w=960,h=266,padL=58,padR=26,padT=22,padB=36;
+    const data=opts.data, min=opts.min, max=opts.max;
+    const X=i=> padL + (i/(data.length-1))*(w-padL-padR);
+    const Y=v=> padT + (1-(v-min)/(max-min))*(h-padT-padB);
+    const svg=svgBase(w,h);
+    // gridlines
+    const lines=opts.grid||4;
+    for(let g=0;g<=lines;g++){
+      const gy=padT+(g/lines)*(h-padT-padB);
+      svg.appendChild(el('line',{x1:padL,y1:gy,x2:w-padR,y2:gy,stroke:'#1e2227','stroke-width':1}));
+      const val=Math.round((max-(g/lines)*(max-min)));
+      const t=el('text',{x:padL-12,y:gy+4,'text-anchor':'end',fill:'#5a6068','font-family':'Space Mono, monospace','font-size':13}); t.textContent=opts.fmtY?opts.fmtY(val):val; svg.appendChild(t);
+    }
+    // x labels
+    data.forEach((d,i)=>{ const t=el('text',{x:X(i),y:h-padB+26,'text-anchor':'middle',fill:'#5a6068','font-family':'Space Mono, monospace','font-size':12}); t.textContent=d.p; svg.appendChild(t); });
+
+    // build colored segments
+    const segs = opts.segments || [{from:0,to:data.length-1,color:opts.color||'#C6FF3A'}];
+    const paths=[];
+    segs.forEach(sg=>{
+      let dstr='';
+      for(let i=sg.from;i<=sg.to;i++){ dstr += (i===sg.from?'M':'L')+X(i)+' '+Y(data[i].v)+' '; }
+      const p=el('path',{d:dstr,fill:'none',stroke:sg.color,'stroke-width':3.5,'stroke-linecap':'round','stroke-linejoin':'round'});
+      svg.appendChild(p); paths.push(p);
+    });
+    // dots + value labels
+    data.forEach((d,i)=>{
+      let col=opts.color||'#C6FF3A';
+      segs.forEach(sg=>{ if(i>=sg.from && i<=sg.to) col=sg.color; });
+      svg.appendChild(el('circle',{cx:X(i),cy:Y(d.v),r:4.5,fill:'#0B0C0E',stroke:col,'stroke-width':2.5,class:'dot'}));
+      if(opts.labelEach){ const t=el('text',{x:X(i),y:Y(d.v)-14,'text-anchor':'middle',fill:'#cfd3d8','font-family':'Space Grotesk, sans-serif','font-weight':700,'font-size':13,class:'vlab'}); t.textContent=opts.fmtV?opts.fmtV(d.v):d.v; svg.appendChild(t); }
+    });
+    mount.innerHTML=''; mount.appendChild(svg);
+    // animate draw
+    if(!reduce){
+      paths.forEach(p=>{ const len=p.getTotalLength(); p.style.strokeDasharray=len; p.style.strokeDashoffset=len; p.style.transition='stroke-dashoffset 1.1s ease'; requestAnimationFrame(()=>{ p.style.strokeDashoffset=0; }); });
+      svg.querySelectorAll('.dot,.vlab').forEach((n,i)=>{ n.style.opacity=0; n.style.transition='opacity .4s ease'; setTimeout(()=>n.style.opacity=1, 700+i*30); });
+    }
+  }
+
+  function barChart(mount,opts){
+    const w=960,h=266,padL=120,padR=40,padT=16,padB=26;
+    const data=opts.data, max=opts.max;
+    const bw=(h-padT-padB)/data.length;
+    const svg=svgBase(w,h);
+    const X=v=> padL + (v/max)*(w-padL-padR);
+    data.forEach((d,i)=>{
+      const y=padT+i*bw+bw*0.18, bh=bw*0.64;
+      const lab=el('text',{x:padL-16,y:y+bh/2+5,'text-anchor':'end',fill:d.me?'#F5F6F4':'#9aa0a8','font-family':'Inter, sans-serif','font-size':15,'font-weight':d.me?700:500}); lab.textContent=d.name; svg.appendChild(lab);
+      const full=el('rect',{x:padL,y:y,width:w-padL-padR,height:bh,rx:6,fill:'#15181c'}); svg.appendChild(full);
+      const bar=el('rect',{x:padL,y:y,width:0,height:bh,rx:6,fill:d.me?'#C6FF3A':'#FF5A3C',class:'bar'}); svg.appendChild(bar);
+      const targetW=(X(d.v)-padL);
+      const vt=el('text',{x:padL+8,y:y+bh/2+5,fill:d.me?'#0B0C0E':'#0B0C0E','font-family':'Space Grotesk, sans-serif','font-weight':700,'font-size':15,class:'bval','opacity':0}); vt.textContent=opts.fmtV?opts.fmtV(d.v):d.v; svg.appendChild(vt);
+      if(reduce){ bar.setAttribute('width',targetW); vt.setAttribute('opacity',1); }
+      else{ bar.style.transition='width 1s cubic-bezier(.2,.7,.2,1)'; setTimeout(()=>{bar.setAttribute('width',targetW); vt.style.transition='opacity .4s'; vt.setAttribute('opacity',1);}, 120+i*120); }
+    });
+    mount.innerHTML=''; mount.appendChild(svg);
+  }
+
+  /* ---------------- data ---------------- */
+  const charts={};
+  // slide index 3 -> SPI
+  charts[3]=()=>lineChart(document.getElementById('chart-spi'),{
+    data:[{p:'P0',v:1000},{p:'P1',v:1108},{p:'P2',v:1484},{p:'P3',v:1867},{p:'P4',v:1473},{p:'P5',v:1151},{p:'P6',v:1007},{p:'P7',v:1035},{p:'P8',v:1137}],
+    min:900,max:1950,grid:5,labelEach:true,
+    segments:[{from:0,to:3,color:'#C6FF3A'},{from:3,to:6,color:'#FF5A3C'},{from:6,to:8,color:'#C6FF3A'}],
+    fmtY:v=>v, fmtV:v=>v.toLocaleString('es-AR')
+  });
+  // slide 4 -> margin TONE
+  charts[4]=()=>lineChart(document.getElementById('chart-margin'),{
+    data:[{p:'P0',v:36.7},{p:'P1',v:45.4},{p:'P2',v:52.1},{p:'P4',v:64.2},{p:'P5',v:64.1},{p:'P6',v:61.7},{p:'P7',v:65.0},{p:'P8',v:66.5}],
+    min:30,max:72,grid:6,labelEach:true,color:'#C6FF3A',
+    fmtY:v=>v+'%', fmtV:v=>v.toFixed(1).replace('.',',')+'%'
+  });
+  // slide 5 -> EBT margin
+  charts[5]=()=>lineChart(document.getElementById('chart-ebt'),{
+    data:[{p:'P0',v:24.4},{p:'P1',v:31.8},{p:'P2',v:40.8},{p:'P3',v:42.9},{p:'P4',v:34.0},{p:'P5',v:35.7},{p:'P6',v:32.1},{p:'P7',v:45.4},{p:'P8',v:50.2}],
+    min:20,max:54,grid:5,labelEach:true,color:'#C6FF3A',
+    fmtY:v=>v+'%', fmtV:v=>v.toFixed(1).replace('.',',')+'%'
+  });
+  // slide 6 -> spend
+  charts[6]=()=>barChart(document.getElementById('chart-spend'),{
+    data:[{name:'STRATOSX',v:16.4},{name:'Rocky',v:17.4},{name:'MCQUEEN',v:14.7},{name:'Therian',v:3.0,me:true}],
+    max:19, fmtV:v=>'US$ '+v.toFixed(1).replace('.',',')+'M'
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
